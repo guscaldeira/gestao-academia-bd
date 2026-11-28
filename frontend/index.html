@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia | Sistema de Gestão</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="lateral">
+    <div class="marca">
+      Academia
+      <small>Sistema de Gestão</small>
+    </div>
+
+    <nav id="menu">
+      <p>Cadastros</p>
+      <a href="#alunos">Alunos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#planos">Planos</a>
+
+      <p>Recepção</p>
+      <a href="#matriculas">Matrículas</a>
+      <a href="#checkins">Check-ins</a>
+      <a href="#pagamentos">Pagamentos</a>
+
+      <p>Treinos</p>
+      <a href="#aulas">Aulas e modalidades</a>
+      <a href="#fichas">Fichas e exercícios</a>
+      <a href="#acompanhamento">Acompanhamento</a>
+    </nav>
+  </aside>
+
+  <div class="principal">
+    <main id="conteudo"></main>
+  </div>
+
+  <dialog id="janela"></dialog>
+
+  <div id="mensagem" class="mensagem" role="status" popover="manual"></div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+
+  <script src="js/paginas/alunos.js"></script>
+  <script src="js/paginas/equipe.js"></script>
+  <script src="js/paginas/planos.js"></script>
+  <script src="js/paginas/matriculas.js"></script>
+  <script src="js/paginas/checkins.js"></script>
+  <script src="js/paginas/pagamentos.js"></script>
+  <script src="js/paginas/aulas.js"></script>
+  <script src="js/paginas/fichas.js"></script>
+  <script src="js/paginas/acompanhamento.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
