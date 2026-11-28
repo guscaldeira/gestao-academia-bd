@@ -1,0 +1,12 @@
+SELECT *
+FROM aluno a
+INNER JOIN matricula m
+    ON a.id_aluno = m.id_aluno
+INNER JOIN plano p
+    ON m.id_plano = p.id_plano
+INNER JOIN pagamento pg
+    ON m.id_matricula = pg.id_matricula
+INNER JOIN ficha_treino f
+    ON a.id_aluno = f.id_aluno
+INNER JOIN instrutor i
+    ON f.id_instrutor = i.id_instrutor;
