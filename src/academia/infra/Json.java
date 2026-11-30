@@ -1,3 +1,4 @@
+package academia.infra;
 import java.lang.reflect.RecordComponent;
 import java.math.BigDecimal;
 import java.time.LocalDate;

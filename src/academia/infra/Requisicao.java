@@ -1,3 +1,4 @@
+package academia.infra;
 import java.time.YearMonth;
 import java.util.Map;
 

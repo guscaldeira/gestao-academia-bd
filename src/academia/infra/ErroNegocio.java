@@ -1,3 +1,4 @@
+package academia.infra;
 /**
  * Erro previsto pelas regras do sistema (dado inválido, registro não encontrado etc.).
  * A mensagem é devolvida ao front-end e mostrada ao usuário.

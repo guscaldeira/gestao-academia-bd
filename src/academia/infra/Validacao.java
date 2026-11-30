@@ -1,3 +1,4 @@
+package academia.infra;
 /** Validações simples de campos de cadastro. Se o campo estiver errado, o usuário recebe a mensagem. */
 public final class Validacao {
     
