@@ -2,6 +2,7 @@ package academia;
 
 import academia.api.AlunoRotas;
 import academia.api.FuncionarioRotas;
+import academia.api.MatriculaRotas;
 import academia.api.PlanoRotas;
 import academia.infra.Banco;
 import academia.infra.Config;
@@ -44,6 +45,7 @@ public final class Main {
         AlunoRotas.registrar(servidor);
         FuncionarioRotas.registrar(servidor);
         PlanoRotas.registrar(servidor);
+        MatriculaRotas.registrar(servidor);
 
         servidor.iniciar();
         System.out.println("Sistema no ar: http://localhost:" + porta);
