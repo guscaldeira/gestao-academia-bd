@@ -1,4 +1,5 @@
 package academia.infra;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -9,12 +10,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Acessa ao PostgreSQL via JDBC.
+ * Acesso ao PostgreSQL via JDBC.
  * Reúne a conexão e métodos auxiliares para consultar, inserir e atualizar,
  * sempre com PreparedStatement (evita SQL injection).
  */
 public final class Banco {
-    
+
     private static final String URL = Config.texto("banco.url", "jdbc:postgresql://localhost:5432/academia");
     private static final String USUARIO = Config.texto("banco.usuario", "postgres");
     private static final String SENHA = Config.texto("banco.senha", "postgres");
@@ -40,6 +41,15 @@ public final class Banco {
 
     public static String urlConfigurada() {
         return URL;
+    }
+
+    /** Tenta conectar no banco. Devolve null se deu certo, ou o motivo da falha. */
+    public static String testarConexao() {
+        try (Connection conexao = conectar()) {
+            return conexao.isValid(2) ? null : "A conexão não respondeu.";
+        } catch (SQLException e) {
+            return e.getMessage();
+        }
     }
 
     /** Executa o bloco numa transação: confirma (commit) se der certo, desfaz (rollback) se der erro. */
