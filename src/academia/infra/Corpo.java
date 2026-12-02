@@ -1,22 +1,18 @@
 package academia.infra;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Corpo (JSON) de uma requisição, com métodos que já validam e convertem os campos.
  * Quando um campo obrigatório falta ou é inválido, o usuário recebe uma mensagem clara.
  */
 public final class Corpo {
-    
 
-    private static final Pattern PADRAO_DATA = Pattern.compile("(\\d{4})-(\\d{2})-(\\d{2})");
     private static final String PADRAO_HORA = "([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?";
     private static final String PADRAO_NUMERO = "[+-]?\\d+(\\.\\d+)?([eE][+-]?\\d{1,3})?";
     private static final BigDecimal MAIOR_INTEIRO = BigDecimal.valueOf(Integer.MAX_VALUE);
@@ -79,24 +75,14 @@ public final class Corpo {
         return valor;
     }
 
-    /** Data no formato AAAA-MM-DD. Confere também se o dia existe no calendário (ex.: 30/02 é inválido). */
+    /** Data no formato AAAA-MM-DD (confere também se o dia existe no calendário). */
     public LocalDate dataOpcional(String campo, String rotulo) {
         String texto = textoOpcional(campo);
         if (texto == null) {
             return null;
         }
 
-        String mensagem = "Data inválida no campo: " + rotulo + ".";
-        Matcher partes = PADRAO_DATA.matcher(texto);
-        ErroNegocio.exigir(partes.matches(), mensagem);
-
-        int ano = Integer.parseInt(partes.group(1));
-        int mes = Integer.parseInt(partes.group(2));
-        int dia = Integer.parseInt(partes.group(3));
-
-        ErroNegocio.exigir(mes >= 1 && mes <= 12, mensagem);
-        ErroNegocio.exigir(dia >= 1 && dia <= YearMonth.of(ano, mes).lengthOfMonth(), mensagem);
-        return LocalDate.of(ano, mes, dia);
+        return Validacao.data(texto, "Data inválida no campo: " + rotulo + ".");
     }
 
     /** Horário no formato HH:mm. */

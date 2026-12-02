@@ -1,11 +1,12 @@
 package academia.infra;
+
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Map;
 
 /** Dados de uma chamada à API: parâmetros do endereço, filtros (?a=b) e corpo JSON. */
-
 public final class Requisicao {
-    
+
     private final Map<String, String> caminho;
     private final Map<String, String> consulta;
     private final String textoCorpo;
@@ -36,6 +37,15 @@ public final class Requisicao {
         }
         ErroNegocio.exigir(valor.matches("-?\\d{1,9}"), "O filtro '" + nome + "' deve ser um número.");
         return Integer.valueOf(valor);
+    }
+
+    /** Filtro de data (AAAA-MM-DD). Devolve null se não veio. */
+    public LocalDate filtroData(String nome) {
+        String valor = filtro(nome);
+        if (valor == null) {
+            return null;
+        }
+        return Validacao.data(valor, "Data inválida no filtro '" + nome + "'.");
     }
 
     /** Filtro "status": ativos (padrão), inativos ou todos. */
