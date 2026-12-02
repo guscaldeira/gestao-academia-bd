@@ -259,7 +259,7 @@ O sistema atende os itens exigidos no enunciado e as histórias de usuário (30 
 | Tela | O que permite fazer |
 |---|---|
 | Alunos | Listar, buscar por nome ou CPF, cadastrar, editar, inativar e reativar alunos. Mostra a situação da matrícula (ativa, vencida, cancelada, futura ou sem matrícula). |
-| Equipe | Cadastrar, editar, listar e inativar atendentes (recepção) e instrutores. |
+| Equipe | Cadastrar, editar, listar, inativar e reativar atendentes (recepção) e instrutores.
 | Planos | Cadastrar planos, ativar e desativar, e consultar os planos ativos com seus valores. |
 | Matrículas | Listar as matrículas e renovações do mês, listar por aluno, matricular, renovar e cancelar. |
 | Check-ins | Registrar a entrada de um aluno e consultar os check-ins por data ou por aluno. |
@@ -533,7 +533,6 @@ Antes de começar, execute o `dml.sql` novamente para restaurar todos os cenári
 - **Data de fim da matrícula:** é armazenada, embora possa ser calculada a partir do plano, porque faz parte do contrato do aluno: se um plano tiver a duração alterada no futuro, as matrículas já existentes não podem mudar.
 - **Situação e vigência calculadas:** a situação da matrícula e a ficha vigente não são colunas, e sim resultados calculados, para evitar dados desatualizados.
 - **Regras que o banco não garante sozinho** (sem sobreposição de matrículas e de fichas, capacidade da aula e check-in apenas com matrícula ativa) são aplicadas no backend, dentro de transações com bloqueio de linhas.
-- **Equipe:** a tela de Equipe permite inativar atendentes e instrutores, mas não reativá-los. A rota da API aceita a reativação (`PUT /api/atendentes/{id}/situacao` com `{"ativo": true}`), então a limitação é apenas do front-end.
 - **Datas do `dml.sql`:** são relativas ao dia da execução. Para que os cenários dos dados de teste fiquem como descritos neste documento, o script deve ser executado no dia em que o sistema for usado ou apresentado.
 
 ---
