@@ -37,7 +37,7 @@ async function paginaAlunos(area) {
       ['', a => `<div class="acoes">
         <a class="botao pequeno" href="#acompanhamento/${a.id_aluno}">Acompanhar</a>
         ${botao('Editar', 'editar', a.id_aluno)}
-        ${a.ativo ? botao('Inativar', 'inativar', a.id_aluno, 'perigo') : ''}
+        ${a.ativo ? botao('Inativar', 'inativar', a.id_aluno, 'perigo') : botao('Reativar', 'reativar', a.id_aluno)}
       </div>`]
     ], alunos);
   }
@@ -73,6 +73,11 @@ async function paginaAlunos(area) {
 
       await Api.put(`/alunos/${id}/situacao`, { ativo: false });
       avisar('Aluno inativado.');
+      await carregar();
+    },
+    reativar: async id => {
+      await Api.put(`/alunos/${id}/situacao`, { ativo: true });
+      avisar('Aluno reativado.');
       await carregar();
     }
   });
