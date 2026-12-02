@@ -72,7 +72,7 @@ async function paginaEquipe(area) {
         ['Situação', p => seloAtivo(p.ativo)],
         ['', p => `<div class="acoes">
           ${botao('Editar', `editar-${nome}`, p[g.chave])}
-          ${p.ativo ? botao('Inativar', `inativar-${nome}`, p[g.chave], 'perigo') : ''}
+          ${p.ativo ? botao('Inativar', `inativar-${nome}`, p[g.chave], 'perigo') : botao('Reativar', `reativar-${nome}`, p[g.chave])}
         </div>`]
       ], pessoas[nome]);
     }
@@ -108,6 +108,11 @@ async function paginaEquipe(area) {
 
       await Api.put(`/${nome}/${id}/situacao`, { ativo: false });
       avisar('Funcionário inativado.');
+      await carregar();
+    };
+    acoes[`reativar-${nome}`] = async id => {
+      await Api.put(`/${nome}/${id}/situacao`, { ativo: true });
+      avisar('Funcionário reativado.');
       await carregar();
     };
   });
